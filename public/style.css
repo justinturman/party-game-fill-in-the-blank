@@ -1,0 +1,74 @@
+:root { --bg: #1e1e2f; --card: #2a2a40; --card2: #33334d; --gold: #ffd54f; --blue: #8ab4ff;
+        --good: #81c784; --bad: #ef5350; --tw: clamp(1.45rem, 5.6vw, 4.4rem); }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0.6rem; font-family: sans-serif; text-align: center; background: var(--bg); color: #fff; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0.4rem 0; }
+button { font-size: 1.1rem; padding: 0.6rem 1.2rem; border: none; border-radius: 10px; background: var(--blue);
+         color: #111; font-weight: bold; cursor: pointer; font-family: inherit; }
+button:disabled { opacity: 0.35; cursor: default; }
+button.secondary { background: #c9c9dc; }
+button.big { font-size: 1.5rem; padding: 0.9rem 2rem; background: var(--gold); }
+input { font-size: 1.2rem; padding: 0.6rem; border-radius: 8px; border: none; width: min(92%, 420px);
+        text-transform: uppercase; text-align: center; margin: 4px; }
+small { opacity: 0.75; }
+.gold { color: var(--gold); }
+.good { color: var(--good); font-weight: bold; }
+.bad { color: var(--bad); font-weight: bold; }
+.dim { opacity: 0.7; }
+
+/* header */
+.hdr { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; max-width: 1100px;
+       margin: 0 auto 0.4rem; font-size: clamp(0.95rem, 1.6vw, 1.6rem); }
+.hdr .cat { background: var(--gold); color: #111; font-weight: bold; border-radius: 999px; padding: 0.15rem 0.9rem; }
+.clk { font-weight: bold; min-width: 3.2em; text-align: right; color: var(--gold); }
+.clk.low { color: var(--bad); }
+
+/* board */
+.board { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #0b3d2a;
+         padding: 0.5rem; border-radius: 14px; border: 4px solid #145a3f; width: fit-content; margin: 0.3rem auto; }
+.brow { display: flex; gap: 4px; justify-content: center; }
+.t { display: inline-flex; width: var(--tw); height: calc(var(--tw) * 1.25); align-items: center; justify-content: center;
+     border-radius: 4px; font-style: normal; font-weight: bold; font-size: calc(var(--tw) * 0.8); }
+.t.off { background: transparent; }
+.t.hid { background: #fff; box-shadow: inset 0 0 0 2px #cfd8dc; }
+.t.on { background: #fff; color: #111; }
+.t.pun { background: transparent; color: #fff; }
+.t.hid { animation: none; }
+
+/* scoreboard */
+.chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0.5rem 0; }
+.chip { background: var(--card); border-radius: 12px; padding: 0.4rem 0.8rem; min-width: 7.5rem; border: 3px solid transparent;
+        display: flex; flex-direction: column; line-height: 1.25; }
+.chip b { font-size: 1.05em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip .rb { font-size: 1.5em; font-weight: bold; color: var(--gold); }
+.chip small { font-size: 0.8em; }
+.chip.turn { border-color: var(--gold); background: #3d3d5c; }
+.chip.me b::after { content: ' (you)'; font-weight: normal; opacity: 0.7; }
+
+.ticker { min-height: 2.4em; font-size: 1.1rem; margin: 0.4rem auto; max-width: 900px; }
+.ticker .main { font-weight: bold; }
+.ticker .last { opacity: 0.8; font-size: 0.9em; }
+
+/* phone controls */
+.ctl { margin-top: 0.6rem; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 480px; margin: 0.4rem auto; }
+.key { width: 2.7rem; height: 2.9rem; padding: 0; font-size: 1.2rem; }
+.key.used { opacity: 0.2; }
+.actions { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 0.4rem; }
+.waiting { font-size: 1.1rem; opacity: 0.85; margin: 0.8rem 0; }
+
+/* TV */
+.tvmid { display: flex; gap: 1.2rem; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 0.6rem; }
+#wheelwrap { width: min(38vh, 38vw); min-width: 220px; }
+#wheelwrap svg { width: 100%; height: auto; display: block; }
+.tvside { flex: 1 1 360px; max-width: 760px; }
+.tvside .chip { min-width: 9rem; font-size: clamp(0.9rem, 1.5vw, 1.5rem); }
+.tvside .ticker { font-size: clamp(1.1rem, 2vw, 2rem); }
+
+/* finish */
+.win h1 { font-size: clamp(2rem, 6vw, 4rem); color: var(--gold); }
+.standings { max-width: 520px; margin: 1rem auto; display: flex; flex-direction: column; gap: 8px; }
+.standing { display: flex; justify-content: space-between; background: var(--card); border-radius: 12px; padding: 0.7rem 1rem;
+            font-size: 1.3rem; }
+.standing.first { background: #5d4b00; border: 3px solid var(--gold); }
